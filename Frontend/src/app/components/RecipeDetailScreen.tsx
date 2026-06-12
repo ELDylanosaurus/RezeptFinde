@@ -12,7 +12,9 @@ export default function RecipeDetailScreen() {
   return (
     <div className="min-h-screen bg-white pb-24">
       <div className="relative">
-        <img src={detail.image} alt={detail.title} className="w-full h-64 object-cover" />
+        <div className="w-full h-48 bg-orange-50 flex items-center justify-center text-8xl">
+          {detail.emoji}
+        </div>
         <button
           onClick={() => navigate('/results')}
           className="absolute top-4 left-4 p-2 bg-white rounded-lg shadow-md hover:bg-gray-50 transition-colors"

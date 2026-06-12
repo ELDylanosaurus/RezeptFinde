@@ -16,6 +16,17 @@ export interface RecipeDetail {
   steps: string[];
 }
 
+export interface RecipeResult {
+  id: string;
+  title: string;
+  description: string;
+  time: string;
+  difficulty: string;
+  emoji: string;
+  ingredients: string[];
+  steps: string[];
+}
+
 export interface User {
   name: string;
   email: string;

@@ -1,11 +1,13 @@
 import { useCallback } from 'react';
 import { useRecipes } from '../app/context/RecipeContext';
-import { RECIPE_DETAILS } from '../data/recipes';
 
 export function useRecipeDetail(id: string | undefined) {
-  const { saveRecipe, unsaveRecipe, isRecipeSaved } = useRecipes();
+  const { searchResults, savedRecipes, saveRecipe, unsaveRecipe, isRecipeSaved } = useRecipes();
 
-  const detail = id ? (RECIPE_DETAILS[id] ?? null) : null;
+  const detail = id
+    ? (searchResults.find((r) => r.id === id) ?? savedRecipes.find((r) => r.id === id) ?? null)
+    : null;
+
   const saved = id ? isRecipeSaved(id) : false;
 
   const toggleSave = useCallback(() => {
@@ -13,14 +15,7 @@ export function useRecipeDetail(id: string | undefined) {
     if (saved) {
       unsaveRecipe(id);
     } else {
-      saveRecipe({
-        id,
-        title: detail.title,
-        time: detail.time,
-        difficulty: detail.difficulty,
-        image: detail.image,
-        description: 'Leckeres Rezept',
-      });
+      saveRecipe(detail);
     }
   }, [id, detail, saved, saveRecipe, unsaveRecipe]);
 

@@ -10,7 +10,7 @@ import RecipeCard from './shared/RecipeCard';
 export default function SearchScreen() {
   const navigate = useNavigate();
   const { logout } = useAuth();
-  const { savedRecipes } = useRecipes();
+  const { savedRecipes, searchMenu, isSearching } = useRecipes();
   const { ingredients, input, setInput, add, remove } = useIngredients();
 
   const handleLogout = () => {
@@ -18,8 +18,10 @@ export default function SearchScreen() {
     navigate('/');
   };
 
-  const handleSearch = () => {
-    if (ingredients.length > 0) navigate('/results');
+  const handleSearch = async () => {
+    if (ingredients.length === 0) return;
+    await searchMenu(ingredients);
+    navigate('/results');
   };
 
   return (
@@ -64,10 +66,29 @@ export default function SearchScreen() {
 
           <button
             onClick={handleSearch}
-            disabled={ingredients.length === 0}
-            className="w-full bg-[#FF6B35] text-white py-4 rounded-xl hover:bg-[#E55A2B] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+            disabled={ingredients.length === 0 || isSearching}
+            className="w-full bg-[#FF6B35] text-white py-4 rounded-xl hover:bg-[#E55A2B] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
-            Rezepte finden
+            {isSearching ? (
+              <>
+                <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                </svg>
+                Rezepte werden generiert…
+              </>
+            ) : (
+              'Rezepte finden'
+            )}
+          </button>
+        </div>
+
+        <div className="flex justify-end mb-8">
+          <button
+            onClick={() => navigate('/casino')}
+            className="text-gray-400 text-xs hover:text-gray-600 transition-colors"
+          >
+            🎰 Casino
           </button>
         </div>
 
